@@ -37,6 +37,6 @@ Para atualizar o print exibido no GitHub, execute `npm run assets -- --readme`, 
 3. Acompanhe [Distribuir ScrollShot](../.github/workflows/release.yml) na aba **Actions**. O fluxo também aceita execução manual na `main`.
 4. Confira o [download direto da última versão](https://github.com/lippelima5/ScrollShot/releases/latest/download/ScrollShot.zip) e a instalação a partir do ZIP publicado.
 
-A cada atualização da `main`, o GitHub Actions gera os arquivos, extrai o ZIP e executa a suíte contra a pasta extraída. Se as verificações passarem, o segundo job confere a integridade e publica a Release com o prefixo `v` no commit testado. A permissão de escrita fica restrita à publicação com o token automático do GitHub.
+A cada atualização da `main`, o GitHub Actions executa `npm run assets` e publica os quatro arquivos na Release da versão indicada no manifesto, como `v2.0.0`. Versões já publicadas são preservadas. Os testes são executados localmente.
 
-Uma Release existente é preservada. Se a tag já existir sem uma Release disponível, confira a tag e eventuais rascunhos antes de publicar. Se a `main` já tiver avançado, a execução antiga não publica. O download direto requer uma Release publicada com o arquivo chamado exatamente `ScrollShot.zip`. Para baixar sem autenticação, o repositório precisa estar público.
+O download direto requer uma Release pública com o arquivo chamado exatamente `ScrollShot.zip`.
