@@ -2,7 +2,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const os=require('node:os');
 const path=require('node:path');
-const {chromium}=require('@playwright/test');
+const {chromium,expect}=require('@playwright/test');
 const root=path.resolve(process.env.EXTENSION_DIR || path.join(__dirname,'..'));
 const artifacts=path.resolve(__dirname,'../test-results/editor');
 fs.mkdirSync(artifacts,{recursive:true});
@@ -92,11 +92,12 @@ async function checkInterruptions(context,monitor,editor) {
     return tab;
   };
   const absent=async id=>{
-    await monitor.waitForFunction(async id=>{
+    assert.match(id,/^[a-f0-9-]{36}$/);
+    await expect.poll(()=>monitor.evaluate(async id=>{
       const {getJob,transact}=await import('./db.js');
       const count=await transact('tiles','readonly',s=>s.count(IDBKeyRange.bound([id],[id,[]])));
       return count===0 && !await getJob(id);
-    },id);
+    },id),{timeout:12000}).toBe(true);
   };
   const tab=await open();
   await openFile(tab,await fixture(tab,'image/png'));
@@ -122,15 +123,21 @@ async function checkInterruptions(context,monitor,editor) {
 
   const interrupted=await open();
   // Stop the import after registration and before decoding the first pixels.
-  await interrupted.evaluate(()=>window.createImageBitmap=()=>new Promise(()=>{}));
-  await interrupted.locator('#file').setInputFiles(await fixture(interrupted,'image/png'));
-  const pending=await monitor.waitForFunction(async()=>{
-    const {transact}=await import('./db.js');
-    return (await transact('jobs','readonly',s=>s.getAll())).find(job=>job.state==='capturing')?.id;
+  await interrupted.evaluate(()=>{
+    window.createImageBitmap=()=>{
+      window.decodeStarted=true;
+      return new Promise(()=>{});
+    };
   });
-  const unfinished=await pending.jsonValue();
+  await interrupted.locator('#file').setInputFiles(await fixture(interrupted,'image/png'));
+  await interrupted.waitForFunction(()=>window.decodeStarted);
+  const unfinished=await monitor.evaluate(async()=>{
+    const {transact}=await import('./db.js');
+    return (await transact('jobs','readonly',s=>s.getAll())).filter(job=>job.state==='capturing').map(job=>job.id);
+  });
+  assert.equal(unfinished.length,1);
   await interrupted.close();
-  await absent(unfinished);
+  await absent(unfinished[0]);
   assert.equal((await jobData(monitor)).id,original);
   console.log('PASS interrupção durante a importação sem afetar o histórico anterior');
 }
