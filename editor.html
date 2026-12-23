@@ -1,0 +1,36 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Editor • ScrollShot</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="capture-ui.css"><link rel="stylesheet" href="editor-extra.css"></head>
+<body class="editor"><header class="topbar"><div class="brand"><img src="icons/48.png" width="38" height="38" alt=""><div><strong>ScrollShot</strong><span id="saveState" role="status">Editor local</span></div></div><div class="document-title"><input id="filename" aria-label="Nome do arquivo" value="Minha captura" maxlength="150"><small id="source">Editor de imagens • 100% local</small></div>
+<div class="export-actions">
+  <a class="history-link" href="history.html" target="_blank" rel="noopener" title="Abrir histórico em outra aba"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9 9 0 1 1 2 8M12 7v5l3 2"/></svg>Histórico</a>
+  <button id="duplicate" aria-label="Duplicar captura" title="Criar uma cópia editável"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4v12H3V4ZM19 8h2v13H8v-2M9 7v6M6 10h6"/></svg></button>
+<button id="open" title="Abrir uma imagem local"><svg aria-hidden="true"><use href="ui-icons.svg#image"></use></svg>Abrir imagem</button><input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden><button id="copy" title="Copiar a parte atual como PNG"><svg aria-hidden="true"><use href="ui-icons.svg#copy"></use></svg>Copiar</button><select id="format" aria-label="Formato de exportação"><option value="png">PNG</option><option value="jpg">JPG</option><option value="pdf">PDF</option></select><button id="export" class="primary"><svg aria-hidden="true"><use href="ui-icons.svg#download"></use></svg>Exportar</button></div></header>
+<nav class="toolbar" aria-label="Ferramentas de edição"><button id="undo" class="tool" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"><svg aria-hidden="true"><use href="ui-icons.svg#undo"></use></svg></button>
+<button id="redo" class="tool" title="Refazer (Ctrl+Shift+Z)" aria-label="Refazer"><svg aria-hidden="true"><use href="ui-icons.svg#redo"></use></svg></button><span class="divider"></span>
+<button class="tool" data-tool="move" aria-pressed="false" title="Mover, redimensionar ou excluir anotações"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 3 14 9-6 1 4 7-3 1-4-7-4 4Z"/></svg><small>Mover</small></button>
+<button class="tool" data-tool="crop" aria-pressed="false" title="Recortar: arraste a área a manter"><svg aria-hidden="true"><use href="ui-icons.svg#crop"></use></svg><small>Recortar</small></button>
+<button class="tool" data-tool="pen" aria-pressed="true" title="Desenhar à mão livre"><svg aria-hidden="true"><use href="ui-icons.svg#pen"></use></svg><small>Desenhar</small></button>
+<button class="tool" data-tool="highlight" aria-pressed="false" title="Marca-texto transparente"><svg aria-hidden="true"><use href="ui-icons.svg#highlight"></use></svg><small>Destacar</small></button>
+<button class="tool" data-tool="arrow" aria-pressed="false" title="Inserir seta"><svg aria-hidden="true"><use href="ui-icons.svg#arrow"></use></svg><small>Seta</small></button>
+<button class="tool" data-tool="rect" aria-pressed="false" title="Desenhar retângulo"><svg aria-hidden="true"><use href="ui-icons.svg#rect"></use></svg><small>Retângulo</small></button>
+<button class="tool" data-tool="ellipse" aria-pressed="false" title="Desenhar elipse"><svg aria-hidden="true"><use href="ui-icons.svg#ellipse"></use></svg><small>Elipse</small></button>
+<button class="tool" data-tool="text" aria-pressed="false" title="Texto e anotações"><svg aria-hidden="true"><use href="ui-icons.svg#text"></use></svg><small>Texto</small></button>
+<button class="tool" data-tool="number" aria-pressed="false" title="Numerar etapas"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 10 2-2v8m-2 0h4"/></svg><small>Numerar</small></button>
+<button class="tool" data-tool="redact" aria-pressed="false" title="Ocultar uma área definitivamente"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h10v4H7Z" fill="currentColor"/></svg><small>Ocultar</small></button>
+<button class="tool" data-tool="area" aria-pressed="false" title="Exportar apenas uma área da imagem"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4M12 8v8m-3-3 3 3 3-3"/></svg><small>Exportar área</small></button>
+<span class="divider"></span><label>Cor <input id="color" type="color" value="#d34758"></label><label>Traço <input id="stroke" type="range" min="1" max="40" value="4"></label><label>Texto <input id="fontSize" type="number" min="8" max="300" value="28">px</label></nav>
+<main class="workspace" id="workspace" tabindex="0" aria-label="Área de edição"><section class="empty" id="empty"><h1>Abra uma imagem para editar.</h1><p class="muted">Arraste uma imagem PNG, JPEG ou WebP até aqui ou cole com Ctrl + V.</p><p><a href="history.html">Ver capturas anteriores</a></p></section><div class="canvas-wrap" id="canvasWrap" hidden><canvas id="canvas" aria-label="Imagem da captura, arraste para editar"></canvas><canvas id="preview" aria-hidden="true"></canvas><div id="inlineText" hidden><textarea id="annotation" aria-label="Texto da anotação" maxlength="20000" rows="1" wrap="off" placeholder="Digite aqui"></textarea><div class="text-actions"><button type="button" id="moveText" title="Arrastar texto ou mover com as setas" aria-label="Mover texto">⠿</button>
+<button type="button" id="applyText" title="Aplicar texto (Ctrl + Enter)" aria-label="Aplicar texto">✓</button></div></div></div></main>
+<footer class="statusbar"><span id="dimensions">Nenhuma imagem</span><span id="message" role="status">Pronto para criar.</span><label id="partsLabel" hidden>Parte <select id="parts" aria-label="Parte da captura"></select></label><button id="fit" title="Ajustar à largura">Ajustar</button><label>Zoom <input id="zoom" type="range" min="5" max="200" value="100"></label><span id="zoomValue">100%</span><button id="delete" title="Excluir esta captura e suas imagens do navegador">Excluir captura</button></footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="deleteDialog"><form method="dialog"><h2>Excluir esta captura?</h2><p>As imagens e edições desta captura serão removidas do armazenamento local. Arquivos já exportados permanecem no computador.</p><div class="buttons"><button value="cancel">Cancelar</button>
+<button value="delete" class="primary">Excluir captura</button></div></form></dialog>
+<dialog id="redactDialog">
+  <form method="dialog">
+    <h2>Ocultar esta área de vez?</h2>
+    <p>Os pixels selecionados ficarão pretos. O ScrollShot vai incorporar todas as edições desta parte à imagem e apagar o histórico de desfazer desta parte.</p>
+    <p>Essa ação é permanente. Cópias, arquivos exportados e itens da área de transferência continuam como estavam.</p>
+    <div class="buttons"><button value="cancel" autofocus>Cancelar</button>
+<button value="redact" class="primary">Ocultar área</button></div>
+  </form>
+</dialog>
+<script type="module" src="editor.js"></script></body></html>

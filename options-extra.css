@@ -1,0 +1,59 @@
+.options-page{min-width:0}
+.options-header{gap:10px}
+.options-header .capture-brand{margin-right:auto}
+.options-header .quiet-button{color:var(--ink);text-decoration:none;white-space:nowrap}
+.options-header .quiet-button:hover{color:var(--accent)}
+.options-aside{position:sticky;top:24px;align-self:start}
+.options-aside h1{font-size:27px;line-height:1.2}
+.options-aside nav{display:grid;gap:6px;justify-items:start}
+.options-aside nav a{color:#3c5967;text-decoration:none;font-size:14px;font-weight:500;padding:3px 0}
+.options-aside nav a:hover{color:var(--accent);text-decoration:underline}
+.options-aside .aside-note{padding:0}
+.options-content fieldset{min-width:0;scroll-margin-top:24px}
+.options-content fieldset+fieldset{margin-top:40px}
+.options-content legend{color:var(--ink);font:600 21px/1.3 Bahnschrift,"Segoe UI",sans-serif;letter-spacing:-.4px}
+.setting-row{padding:18px 0}
+.setting-row label span{max-width:390px}
+.setting-row select{min-width:132px}
+.cleanup b{font-size:14px;font-weight:600}
+.cleanup p,#cleanupStatus{max-width:390px;color:var(--muted);margin:5px 0 0;font-size:12px;line-height:1.6}
+#cleanupStatus{color:#00676c}
+#cleanupStatus[data-error]{color:#a4313a}
+#cleanStorage{flex-shrink:0}
+.switch:disabled{opacity:.45;cursor:default}
+.quality{display:flex;align-items:center;gap:10px;font-size:13px;font-variant-numeric:tabular-nums}
+.quality input{width:110px;accent-color:var(--accent)}
+.quality output{min-width:35px;text-align:right}
+#temporaryNote{padding:12px 14px;color:#285965;border-left:3px solid var(--accent);background:#e3f1f2;font-size:13px}
+#retentionDialog{color:var(--ink);border-radius:10px}
+#retentionDialog p{font-size:14px;margin:14px 0 24px}
+#retentionDialog .primary{background:#a4313a;border-color:#a4313a}
+#retentionDialog .primary:hover{background:#862832}
+@media(max-width:900px){
+  .options-aside h1{font-size:24px}
+  .setting-row select{min-width:120px}
+  .quality input{width:88px}
+}
+@media(max-width:650px){
+  .options-aside{display:block;position:static;padding-bottom:18px;margin-bottom:24px}
+  .gesture-illustration{display:none}
+  .options-aside nav{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:13px}
+  .options-aside nav a{color:var(--accent);font-size:13px}
+  .options-content legend{font-size:19px}
+  .setting-row:has(select,.quality),.cleanup{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+  .setting-row select{max-width:none;width:100%;font-size:14px}
+  .quality input{width:auto;flex:1}
+  .settings-actions{align-items:center}
+  .settings-actions button{flex-shrink:0}
+}
+@media(max-width:460px){
+  .options-header{padding-inline:16px;gap:4px}
+  .options-header .quiet-button{background:none;padding:5px}
+  .options-header .quiet-button svg{display:none}
+  .options-header .capture-brand{gap:5px}
+  .options-header .capture-brand strong{font-size:16px}
+  .options-header img{width:28px;height:28px}
+  .options-bottom{width:calc(100% - 44px)}
+  #retentionDialog{padding:18px}
+  #retentionDialog button{padding:8px;font-size:13px}
+}

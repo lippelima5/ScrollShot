@@ -1,0 +1,27 @@
+{
+  "name": "scrollshot",
+  "version": "2.0.0",
+  "description": "Extensão Manifest V3 para captura e edição local de páginas, em português.",
+  "scripts": {
+    "check": "node tools/check.cjs",
+    "test:unit": "node --test tests/imaging.test.js tests/image-input.test.js",
+    "test:e2e": "node tests/e2e.cjs && node tests/panel.cjs && node tests/lifecycle.cjs && node tests/history.cjs && node tests/editor.cjs",
+    "test": "npm run test:unit && npm run test:e2e",
+    "benchmark": "node tests/benchmark.cjs",
+    "package": "node tools/package.cjs",
+    "assets": "npm run package && node tools/assets.cjs"
+  },
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.64.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lippelima5/ScrollShot.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://github.com/lippelima5/ScrollShot#readme"
+}

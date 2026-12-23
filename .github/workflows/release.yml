@@ -1,0 +1,115 @@
+name: Distribuir ScrollShot
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scrollshot-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Gerar e testar os arquivos
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 25
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install chromium
+      - run: npm run check
+      - run: npm run assets
+      - name: Extrair a distribuição e validar a versão
+        id: package
+        shell: pwsh
+        run: |
+          $dest = Join-Path $env:RUNNER_TEMP 'ScrollShot'
+          Expand-Archive -LiteralPath dist/ScrollShot.zip -DestinationPath $dest
+          $version = (Get-Content -Raw -LiteralPath "$dest/manifest.json" | ConvertFrom-Json).version
+          if ($version -notmatch '^[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Versão inválida no manifesto.' }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "EXTENSION_DIR=$dest" >> $env:GITHUB_ENV
+      - name: Executar a suíte contra o ZIP extraído
+        run: npm test
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: scrollshot
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            dist/ScrollShot.zip
+            dist/ScrollShot.zip.sha256
+            dist/ScrollShot.png
+            dist/Historico.png
+
+  release:
+    name: Publicar versão inédita no GitHub
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: scrollshot
+          path: dist
+      - name: Verificar arquivos recebidos
+        working-directory: dist
+        run: |
+          sha256sum --check --strict ScrollShot.zip.sha256
+          unzip -tq ScrollShot.zip
+          test -s ScrollShot.png
+          test -s Historico.png
+      - name: Publicar o ZIP e as demonstrações
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          head=$(gh api "repos/$GH_REPO/branches/main" --jq .commit.sha)
+          if [[ "$head" != "$GITHUB_SHA" ]]; then
+            echo "A main avançou. A execução mais recente fará a publicação."
+            exit 0
+          fi
+          refs=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$tag" --jq '.[].ref')
+          if grep -Fxq "refs/tags/$tag" <<< "$refs"; then
+            if gh release view "$tag" --json url --jq .url; then
+              echo "A versão $tag já existe. Seus arquivos serão preservados."
+              exit 0
+            fi
+            echo "::error::A tag $tag existe sem uma Release disponível. Confira o destino antes de publicar."
+            exit 1
+          fi
+          base="$GITHUB_SERVER_URL/$GH_REPO/releases/download/$tag"
+          cat > notas.md <<EOF
+          **[Baixar ScrollShot.zip]($base/ScrollShot.zip)** · by [Markware](https://markware.com.br/)
+
+          1. Extraia o arquivo ScrollShot.zip em uma pasta permanente.
+          2. Abra chrome://extensions e ative o **Modo do desenvolvedor**.
+          3. Clique em **Carregar sem compactação** e selecione a pasta com o manifest.json.
+
+          Para atualizar, substitua os arquivos na mesma pasta e clique em **Recarregar**.
+
+          [Ver o editor]($base/ScrollShot.png) · [Ver o histórico]($base/Historico.png)
+          EOF
+          gh release create "$tag" --target "$GITHUB_SHA" --latest \
+            --title "ScrollShot $VERSION" --notes-file notas.md \
+            ScrollShot.zip ScrollShot.zip.sha256 ScrollShot.png Historico.png

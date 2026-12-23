@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Opções • ScrollShot</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="capture-ui.css">
+  <link rel="stylesheet" href="options-extra.css">
+</head>
+<body class="options-page">
+  <header class="options-header">
+    <a class="capture-brand" href="options.html"><img src="icons/48.png" width="34" height="34" alt=""><strong>ScrollShot</strong></a>
+    <a class="quiet-button" href="history.html">
+      <svg aria-hidden="true"><use href="ui-icons.svg#undo"/></svg>Histórico
+    </a>
+    <button id="editor" class="quiet-button"><svg aria-hidden="true"><use href="ui-icons.svg#image"/></svg>Abrir editor</button>
+  </header>
+  <main class="options-layout">
+    <aside class="options-aside">
+      <div class="gesture-illustration" aria-hidden="true">
+        <div class="gesture-page"><span></span><span></span><span></span><span></span></div>
+        <svg><use href="ui-icons.svg#mouse"/></svg>
+      </div>
+      <h1>Opções de captura</h1>
+      <nav aria-label="Seções das opções">
+        <a href="#capture">Captura</a>
+        <a href="#history">Histórico e privacidade</a>
+        <a href="#export">Exportação</a>
+        <a href="#help">Ajuda</a>
+      </nav>
+      <div class="shortcut"><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd></div>
+      <p class="aside-note">Atalho para capturar a página inteira.</p>
+    </aside>
+    <div class="options-content">
+      <form id="settings-form" inert>
+        <fieldset id="capture">
+          <legend>Captura</legend>
+          <div class="setting-row">
+            <label for="timer"><b>Temporizador</b><span>Use a contagem regressiva para preparar a tela antes da captura.</span></label>
+            <select id="timer" name="timer">
+              <option value="0">Sem espera</option>
+              <option value="3">3 segundos</option>
+              <option value="5">5 segundos</option>
+              <option value="10">10 segundos</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label for="settleDelay"><b>Espera após cada rolagem</b><span>No modo automático, a espera se ajusta à página. Aumente o tempo se faltarem imagens.</span></label>
+            <select id="settleDelay" name="settleDelay">
+              <option value="0">Automática</option>
+              <option value="300">300 ms</option>
+              <option value="600">600 ms</option>
+              <option value="1000">1 segundo</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label for="feedLimit"><b>Rolagem infinita</b><span>Limite quantas vezes a página pode carregar novos blocos no fim da rolagem.</span></label>
+            <select id="feedLimit" name="feedLimit">
+              <option value="8">8 vezes</option>
+              <option value="16">16 vezes</option>
+              <option value="32">32 vezes</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label for="hideFixed"><b>Evitar barras repetidas</b><span>Mantém cabeçalhos uma vez e oculta a caixa de mensagem sobre a conversa na captura inteira.</span></label>
+            <input class="switch" type="checkbox" role="switch" id="hideFixed" name="hideFixed" checked>
+          </div>
+          <div class="setting-row">
+            <label for="restorePosition"><b>Voltar à posição original</b><span>Após a captura, devolve a página ao ponto em que você estava.</span></label>
+            <input class="switch" type="checkbox" role="switch" id="restorePosition" name="restorePosition" checked>
+          </div>
+          <div class="setting-row">
+            <label for="openEditor"><b>Abrir o editor ao concluir</b><span>Com esta opção desativada, abra suas imagens pelo histórico.</span></label>
+            <input class="switch" type="checkbox" role="switch" id="openEditor" name="openEditor" checked>
+          </div>
+        </fieldset>
+        <fieldset id="history">
+          <legend>Histórico e privacidade</legend>
+          <div class="setting-row">
+            <label for="keepHistory"><b>Guardar capturas neste navegador</b><span>Reabra e edite suas capturas sem baixar arquivos. Desativar mantém as capturas já salvas.</span></label>
+            <input class="switch" type="checkbox" role="switch" id="keepHistory" name="keepHistory" checked>
+          </div>
+          <p id="temporaryNote" hidden>Sem histórico, o editor sempre abre ao concluir. Exporte a imagem antes de fechar a aba para não perder a captura.</p>
+          <div class="setting-row">
+            <label for="retentionDays"><b>Excluir capturas antigas</b><span>A limpeza automática também vale para capturas anteriores. As favoritas ficam guardadas.</span></label>
+            <select id="retentionDays" name="retentionDays">
+              <option value="0">Nunca</option>
+              <option value="7">Após 7 dias</option>
+              <option value="30">Após 30 dias</option>
+              <option value="90">Após 90 dias</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label for="saveSource"><b>Guardar endereço da página</b><span>Por padrão, o histórico guarda apenas o domínio do site. O endereço pode incluir dados pessoais.</span></label>
+            <input class="switch" type="checkbox" role="switch" id="saveSource" name="saveSource">
+          </div>
+          <div class="setting-row cleanup">
+            <div>
+              <b>Arquivos temporários</b>
+              <p id="cleanupInfo">Remova resíduos de capturas interrompidas. Capturas em andamento e imagens salvas serão preservadas.</p>
+              <span id="cleanupStatus" role="status"></span>
+            </div>
+            <button id="cleanStorage" type="button" class="quiet-button" aria-describedby="cleanupInfo">Limpar temporários</button>
+          </div>
+        </fieldset>
+        <fieldset id="export">
+          <legend>Exportação</legend>
+          <div class="setting-row">
+            <label for="defaultFormat"><b>Formato padrão</b><span>Você também pode escolher o formato no editor antes de baixar.</span></label>
+            <select id="defaultFormat" name="defaultFormat">
+              <option value="png">PNG</option>
+              <option value="jpg">JPG</option>
+              <option value="pdf">PDF</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label for="jpegQuality"><b>Qualidade do JPG</b><span>Reduza a qualidade para gerar arquivos menores.</span></label>
+            <div class="quality">
+              <input type="range" id="jpegQuality" name="jpegQuality" min="0.70" max="1" value="0.94" step="0.01">
+              <output id="quality" for="jpegQuality">94%</output>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label for="pdfSize"><b>Tamanho do papel no PDF</b></label>
+            <select id="pdfSize" name="pdfSize">
+              <option value="a4">A4</option>
+              <option value="letter">Carta</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label for="pdfLandscape"><b>PDF em modo paisagem</b><span>Use páginas horizontais para acomodar imagens largas.</span></label>
+            <input class="switch" type="checkbox" role="switch" id="pdfLandscape" name="pdfLandscape">
+          </div>
+        </fieldset>
+        <div class="settings-actions">
+          <span id="save-status" role="status">As alterações são salvas automaticamente.</span>
+          <button id="reset" type="button" class="quiet-button">Restaurar padrão</button>
+        </div>
+      </form>
+      <section class="menu-help" id="help">
+        <h2>Mais modos no botão direito</h2>
+        <p>Clique com o botão direito no ícone da extensão, na barra do Chrome.</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="ui-icons.svg#image"/></svg><div><b>Capturar área visível</b><span>Somente o que aparece na tela, na posição atual.</span></div></li>
+          <li><svg aria-hidden="true"><use href="ui-icons.svg#crop"/></svg><div><b>Selecionar região</b><span>Arraste para escolher uma área. Esc cancela.</span></div></li>
+          <li><svg aria-hidden="true"><use href="ui-icons.svg#mouse"/></svg><div><b>Escolher painel rolável</b><span>Clique no painel que deseja percorrer em páginas com mais de uma área de rolagem.</span></div></li>
+          <li><svg aria-hidden="true"><use href="ui-icons.svg#undo"/></svg><div><b>Reabrir última captura</b><span>Continue de onde parou, com as edições salvas.</span></div></li>
+        </ul>
+      </section>
+      <details class="options-details">
+        <summary>Onde posso capturar?</summary>
+        <p>Sites HTTP e HTTPS. Para arquivos locais, habilite “Permitir acesso a URLs de arquivo” nos detalhes da extensão. O Chrome protege páginas internas, a Chrome Web Store e alguns visualizadores.</p>
+        <p>A captura inteira começa sempre no topo. Mantenha a aba de origem selecionada até terminar. Esc ou “Cancelar captura” interrompem o trabalho.</p>
+      </details>
+    </div>
+  </main>
+  <footer class="options-bottom">ScrollShot <span>Gratuito. Local. Sem conta.</span></footer>
+  <dialog id="retentionDialog" aria-labelledby="retentionTitle" aria-describedby="retentionMessage">
+    <form>
+      <h2 id="retentionTitle">Ativar exclusão automática?</h2>
+      <p id="retentionMessage"></p>
+      <div class="buttons">
+        <button type="button" autofocus>Cancelar</button>
+        <button type="submit" class="primary">Ativar exclusão</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

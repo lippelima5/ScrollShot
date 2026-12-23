@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Histórico de capturas • ScrollShot</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="capture-ui.css">
+  <link rel="stylesheet" href="history.css">
+</head>
+<body>
+  <svg hidden aria-hidden="true">
+    <symbol id="star" viewBox="0 0 24 24"><path d="m12 3 3 6 6.7 1-4.9 4.7L18 21l-6-3.2L6 21l1.2-6.3L2.3 10 9 9Z"/></symbol>
+    <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  </svg>
+  <header>
+    <nav aria-label="Navegação principal">
+      <a class="capture-brand" href="history.html"><img src="icons/48.png" width="34" height="34" alt=""><strong>ScrollShot</strong></a>
+      <a class="quiet-button" href="editor.html"><svg aria-hidden="true"><use href="ui-icons.svg#image"/></svg>Abrir editor</a>
+      <a class="quiet-button" href="options.html" aria-label="Opções de captura" title="Opções de captura"><svg aria-hidden="true"><use href="ui-icons.svg#settings"/></svg><span>Opções</span></a>
+    </nav>
+  </header>
+  <main>
+    <h1>Histórico de capturas</h1>
+    <p id="usage">Carregando imagens deste navegador…</p>
+    <p id="storageNotice" hidden>O histórico está pausado. Para guardar novas capturas, <a href="options.html#history">ative o histórico nas opções</a>.</p>
+    <div class="filters" role="search" aria-label="Filtrar capturas">
+      <label class="search">
+        <svg aria-hidden="true"><use href="#search"/></svg>
+        <input type="search" id="query" placeholder="Buscar por nome ou site" aria-label="Buscar por nome ou site">
+      </label>
+      <select id="mode" aria-label="Modo de captura">
+        <option value="">Todos os modos</option>
+        <option value="full">Página inteira</option>
+        <option value="panel">Painel rolável</option>
+        <option value="visible">Área visível</option>
+        <option value="region">Região</option>
+        <option value="import">Imagem importada</option>
+      </select>
+      <select id="period" aria-label="Data da captura">
+        <option value="0">Todas as datas</option>
+        <option value="1">Hoje</option>
+        <option value="7">Últimos 7 dias</option>
+        <option value="30">Últimos 30 dias</option>
+        <option value="90">Últimos 90 dias</option>
+      </select>
+      <button id="favorites" aria-pressed="false"><svg aria-hidden="true"><use href="#star"/></svg>Favoritas</button>
+    </div>
+    <div class="controls">
+      <label class="select-all"><input id="all" type="checkbox"><span id="count" aria-live="polite"></span></label>
+      <button id="deleteSelected" class="danger" hidden><svg aria-hidden="true"><use href="#bin"/></svg><span></span></button>
+      <select id="order" aria-label="Ordenar capturas">
+        <option value="new">Mais recentes</option>
+        <option value="old">Mais antigas</option>
+        <option value="name">Nome (A a Z)</option>
+        <option value="size">Maior tamanho</option>
+      </select>
+      <div id="view" role="group" aria-label="Visualização">
+        <button aria-label="Grade" title="Grade" aria-pressed="true" data-view="grid">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+        </button>
+        <button aria-label="Lista" title="Lista" aria-pressed="false" data-view="list">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg>
+        </button>
+      </div>
+    </div>
+    <section id="captures" data-view="grid" aria-label="Capturas salvas"></section>
+    <section id="empty" hidden>
+      <svg class="paper" aria-hidden="true" viewBox="0 0 102 92">
+        <path d="M9 23 61 9l16 61-52 14Z" fill="#dcebec" stroke="#b0c8ce"/>
+        <rect x="28" y="4" width="54" height="72" rx="3" fill="white" stroke="#94b2bc"/>
+        <path d="M38 38h34M38 47h34M38 56h20" stroke="#c6d8de" stroke-width="4"/>
+        <path d="M36 13h38v16H36Z" fill="#bce2e3" stroke="none"/>
+        <use href="#search" x="60" y="50" width="40" height="40"/>
+      </svg>
+      <h2></h2>
+      <p></p>
+      <button id="clear">Limpar filtros</button>
+    </section>
+    <nav id="pagination" aria-label="Páginas do histórico" hidden>
+      <button id="previous">Anterior</button>
+      <span role="status"></span>
+      <button id="next">Próxima</button>
+    </nav>
+  </main>
+  <template id="item">
+    <li>
+      <input type="checkbox" class="choose">
+      <a class="open" target="_blank" rel="noopener">
+        <div class="preview">
+          <svg aria-hidden="true"><use href="ui-icons.svg#image"/></svg>
+          <img alt="" decoding="async" hidden>
+          <span class="partial" hidden>Parcial</span>
+        </div>
+        <div class="info">
+          <strong dir="auto"></strong>
+          <span class="source"></span>
+        </div>
+        <time></time>
+        <span class="size"></span>
+      </a>
+      <button class="favorite"><svg aria-hidden="true"><use href="#star"/></svg></button>
+      <button class="rename"><svg aria-hidden="true"><use href="ui-icons.svg#pen"/></svg></button>
+      <button class="remove"><svg aria-hidden="true"><use href="#bin"/></svg></button>
+    </li>
+  </template>
+  <dialog id="renameDialog" aria-labelledby="renameTitle">
+    <form>
+      <h2 id="renameTitle">Renomear captura</h2>
+      <input id="newName" aria-label="Nome da captura" maxlength="150" required pattern=".*\S.*" autofocus>
+      <div class="buttons">
+        <button type="button">Cancelar</button>
+        <button type="submit" class="primary">Salvar nome</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="deleteDialog" aria-labelledby="deleteTitle" aria-describedby="deleteInfo">
+    <form>
+      <h2 id="deleteTitle"></h2>
+      <p id="deleteInfo"></p>
+      <div class="buttons">
+        <button type="button" autofocus>Cancelar</button>
+        <button type="submit" class="danger">Excluir</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="history.js"></script>
+</body>
+</html>

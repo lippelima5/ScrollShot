@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Trilha do Lago</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; font: 18px/1.5 Arial, sans-serif; color: #163e41; background: #fffef9 }
+  header, .brand, dl { display: flex; align-items: center }
+  header { height: 68px; padding: 0 56px; gap: 38px; font-size: 16px }
+  .brand { margin-right: auto; gap: 10px; font: bold 24px Georgia, serif; letter-spacing: -1px }
+  .cover { position: relative; height: 350px; color: #fffef4; background: #103d45; overflow: hidden }
+  .cover > svg { position: absolute; width: 100%; height: 100%; inset: 0 }
+  .cover p, h1 { position: relative; margin: 0 56px }
+  .cover p { max-width: 385px; font-size: 19px; line-height: 1.45 }
+  h1 { padding-top: 114px; font: normal 68px/1.2 Georgia, serif; letter-spacing: -3px; margin-bottom: 12px }
+  dl { gap: 84px; margin: 0 56px; height: 152px; border-bottom: 1px solid #cbd8d4 }
+  dt { font-size: 17px; color: #4f6966 }
+  dd { font-size: 31px; font-weight: bold; letter-spacing: -1px; margin: 0 }
+  article { max-width: 760px; padding: 0 56px 100px }
+  h2 { font: bold 34px Georgia, serif; margin: 34px 0 8px; letter-spacing: -1px }
+  article p { margin: 12px 0 32px; line-height: 1.65 }
+  body[data-route="1"] .cover > svg { filter: hue-rotate(48deg) }
+  body[data-route="2"] .cover > svg { filter: hue-rotate(-54deg) }
+</style>
+<header>
+  <span class="brand">
+    <svg viewBox="0 0 44 34" width="44" height="34"><circle cx="32" cy="8" r="6" fill="#ff9958"/>
+      <path d="M1 30 16 4l15 26zM23 30l9-15 10 15Z" fill="#15665e"/>
+      <path d="m10 18 6-10 6 10-6-3Z" fill="white"/>
+    </svg>
+    Fora da Rota
+  </span>
+  <b>Trilhas</b><span>Calendário</span><span>Sobre o projeto</span>
+</header>
+<section class="cover">
+  <svg viewBox="0 0 1120 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1">
+        <stop stop-color="#87c9c8"/><stop offset=".42" stop-color="#ffe5a4"/><stop offset=".64" stop-color="#fd996f"/>
+      </linearGradient>
+      <linearGradient id="water" x2=".1" y2="1">
+        <stop stop-color="#ffdb9a"/><stop offset=".52" stop-color="#60bbb2"/><stop offset="1" stop-color="#197a81"/>
+      </linearGradient>
+      <linearGradient id="shade">
+        <stop stop-color="#0e353c"/><stop offset=".27" stop-color="#0e353c" stop-opacity=".93"/>
+        <stop offset=".63" stop-color="#0e353c" stop-opacity="0"/>
+      </linearGradient>
+      <path id="pine" d="M0 0-6 18-3 17-10 33-5 31-14 49-8 46-18 66-3 61-2 72H2L3 61 18 66 8 46 14 49 5 31 10 33 3 17 6 18Z"/>
+    </defs>
+    <path fill="url(#sky)" d="M0 0H1120V350H0Z"/>
+    <circle cx="787" cy="114" r="63" fill="#fff6c9"/>
+    <path fill="#fff3cb" opacity=".65" d="M542 76h180l-83-5-36-8ZM823 115h188l-112-6-39 4ZM865 60h82l-53-5Z"/>
+    <path fill="#cb8f79" d="m0 77 375 37 85-49 104 66 73-45 69 43 38 17 35-11 23 7 73-48 41 19 128-76 86 22v200H0Z"/>
+    <path fill="#825f62" opacity=".55" d="m566 130 71-44-14 29 30-12-37 39 24 19ZM876 94l-18 32 24-6-48 42h-62Z"/>
+    <path fill="#557778" d="m0 159 389-114 91 63 15-8 75 33 87 31 51-18 90 44 146-75 51 4 133-80v216H0Z"/>
+    <path fill="#277278" d="M0 180 359 72l109 36 49 41 60 16 121 55 55 11H0ZM785 224l59-27 36-7 44-23 107-40 90-47v152Z"/>
+    <path fill="url(#water)" d="M0 218H1120V350H0Z"/>
+    <g id="glints" fill="#fff2bc"/>
+    <path fill="#164f57" d="M0 83 494 169l79 35 51 7 67 26H0ZM808 254l92-29 139-61 81-30v120Z"/>
+    <g id="forest" fill="#164f57"/>
+    <path fill="#103a44" d="M0 148 473 218l117 29 104 42-91-1-83 63H0ZM1120 222l-98 44-108 26-64 58h270Z"/>
+    <g id="near" fill="#103a44"/>
+    <path fill="#0a2c34" d="M0 231 500 280l120 50 76 20H0ZM928 350l89-46 103-31v77Z"/>
+    <g id="front" fill="#0a2c34"/>
+    <path fill="url(#shade)" d="M0 0h1120v350H0Z"/>
+    <g fill="none" stroke="#233f43" stroke-linecap="round" stroke-width="2.5">
+      <path d="M676 59q9 0 15 8 5-11 15-11m-56-15q7 0 10 5 3-6 11-8m-29 36q6 0 9 5 4-8 10-8"/>
+    </g>
+    <g transform="translate(749 289)">
+      <path stroke="#ffdf9f" stroke-width="2" d="M-16 18h74m8 1h29M7 24h44"/>
+      <path d="M0 0q35 7 77 0l-11 12H12Z" fill="#bd4a28"/>
+      <path d="M0 0q38 6 77 0" stroke="#142f36" stroke-width="3" fill="none"/>
+      <circle cx="38" cy="-18" r="5" fill="#142f36"/>
+      <path d="M29 3q0-20 9-17 8 2 9 17" fill="#142f36"/>
+      <path d="m25-14 35 28" stroke="#142f36" stroke-width="3"/>
+    </g>
+  </svg>
+  <h1>Trilha do Lago</h1>
+  <p>Uma caminhada entre pinheiros, com pausa para o café à beira do lago.</p>
+</section>
+<dl>
+  <div><dt>Distância</dt><dd>8,4 km</dd></div>
+  <div><dt>Duração</dt><dd>3h 30min</dd></div>
+  <div><dt>Saída</dt><dd>07h00</dd></div>
+</dl>
+<article>
+  <h2>Roteiro da caminhada</h2>
+  <p>O grupo se encontra na entrada do parque. De lá, seguimos pelo caminho de terra até a ponte de madeira e subimos pela mata até o mirante.</p>
+  <h2>Parada para o café</h2>
+  <p>Depois do primeiro trecho, fazemos uma pausa de meia hora. Leve uma caneca e algo para compartilhar com o grupo.</p>
+  <h2>O que levar</h2>
+  <p>Vista roupas confortáveis, use calçado de trilha e leve água, lanche e uma capa de chuva. Na volta, recolha tudo o que trouxe.</p>
+</article>
+<script>
+  // The entire scene is local. Seed the silhouettes for reproducible screenshots.
+  const route=Number(location.pathname.slice(1)) || 0;
+  document.body.dataset.route=route;
+  document.title=document.querySelector('h1').textContent=['Trilha do Lago','Serra do Sol','Vale dos Pinhais'][route];
+  let seed=19+route;
+  const random=()=>((seed=(seed*16807)%2147483647)/2147483647);
+  function grove(id,count,start,step,horizon,slope,height) {
+    let trees='';
+    for(let i=0;i<count;i++) {
+      const scale=(.15+random()*.85)*height;
+      const x=start+i*step,y=horizon+i*slope;
+      trees+='<use href="#pine" transform="translate('+x+' '+(y-65*scale)+') scale('+scale+')"/>';
+    }
+    document.getElementById(id).insertAdjacentHTML('beforeend',trees);
+  }
+  grove('forest',60,395,4,181,.88,.43);
+  grove('forest',58,1130,-4,161,1.27,.48);
+  grove('near',31,470,5.5,232,1.4,1.18);
+  grove('near',34,1122,-6,231,2.5,1.65);
+  grove('front',13,450,12,295,4.2,2.6);
+  grove('front',11,1122,-12,272,5.8,3.5);
+  let ripples='';
+  for(let i=0;i<120;i++) {
+    const x=564+random()*460,y=219+random()*130;
+    ripples+='<rect x="'+x+'" y="'+y+'" width="'+(2+random()*50)+'" height="1" opacity="'+(.2+random()*.6)+'"/>';
+  }
+  document.querySelector('#glints').innerHTML=ripples;
+</script>
+</html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capturando • ScrollShot</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="capture-ui.css"></head>
+<body class="capture-popup" data-state="capturing">
+<header class="capture-brand"><img src="icons/48.png" width="29" height="29" alt=""><strong>ScrollShot</strong><span id="version"></span></header>
+<main class="capture-main">
+<div class="scan-illustration" aria-hidden="true"><div class="scan-frame"><div class="scan-paper"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="scan-beam"></div></div><span class="scan-result"><svg><use href="ui-icons.svg#check"></use></svg></span></div>
+<div class="capture-heading"><h1 id="heading">Capturando página inteira</h1><span id="percent">0%</span></div>
+<p id="status" role="status" aria-live="polite">Preparando captura…</p>
+<progress id="progress" max="100" value="0" aria-label="Progresso da captura"></progress>
+<p id="error-help" hidden>Abra um site comum e tente novamente. Páginas internas do Chrome não permitem captura.</p>
+<div class="capture-buttons"><button id="cancel" class="capture-secondary">Cancelar captura</button><button id="finish" class="capture-primary" title="Salvar somente o trecho percorrido" hidden>Finalizar aqui</button></div>
+<button id="history" class="capture-secondary" hidden>Histórico de capturas</button><button id="retry" class="capture-primary" hidden>Tentar novamente</button>
+</main>
+<footer class="capture-footer"><svg aria-hidden="true"><use href="ui-icons.svg#mouse"></use></svg><p><b>Outros modos?</b> Botão direito no ícone.<br><span>Região, painel e histórico de capturas.</span></p><button id="options" title="Abrir opções de captura" aria-label="Abrir opções de captura"><svg aria-hidden="true"><use href="ui-icons.svg#settings"></use></svg></button></footer>
+<script type="module" src="popup.js"></script></body></html>
